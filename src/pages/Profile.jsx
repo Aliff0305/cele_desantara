@@ -14,7 +14,13 @@ export default function Profile() {
     <div className="wrap page">
       <div className="crumb"><Link to="/">Beranda</Link>/<Link to="/profil-umkm">Profil UMKM</Link>/<b>{STORE.name}</b></div>
       <div className="prof">
-        <div className="ph">C&amp;S</div>
+        <div className="ph" style={{ position: 'relative', overflow: 'hidden' }}>
+          <img
+            src={STORE.spotlightImage}
+            alt={STORE.name}
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          />
+        </div>
         <div>
           <div style={{ display: 'flex', gap: 8 }}><span className="pill y">UMKM</span><span className="pill g">Terverifikasi BUMDes</span></div>
           <h1 style={{ fontSize: 36, margin: '8px 0 4px' }}>{STORE.name}</h1>
