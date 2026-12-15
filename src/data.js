@@ -12,7 +12,7 @@ export const STORE = {
   wa: '6281944916665',
   rating: 4.9,
   sold: 850,
-  spotlightImage: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80',
+  spotlightImage: '/images/umkm-bu-siti.jpg',
 }
 
 export const CATEGORIES = ['Olahan Pangan & Camilan', 'Kriya & Kerajinan Tangan']

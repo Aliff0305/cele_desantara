@@ -14,7 +14,6 @@ export default function Home() {
   const [filter, setFilter] = useState('Semua')
   const [toast, show] = useToast()
   const [storeCoverImage, setStoreCoverImage] = useState('')
-  const [storeCoverError, setStoreCoverError] = useState('')
   const featuredSellerId = products.find((product) => product.name === 'Keripik Singkong Renyah Gurih Bu Siti 250g')?.sellerId ||
     (user?.role === 'seller' && user.storeName === STORE.name ? user.id : null)
 
@@ -25,11 +24,8 @@ export default function Home() {
       .then(({ store }) => {
         if (!active) return
         setStoreCoverImage(store.storeSettings?.coverImage || '')
-        setStoreCoverError('')
       })
-      .catch(() => {
-        if (active) setStoreCoverError('Foto sampul toko tidak dapat dimuat.')
-      })
+      .catch(() => {})
     return () => { active = false }
   }, [featuredSellerId])
 
@@ -134,10 +130,16 @@ export default function Home() {
         <div className="eyebrow" style={{ marginBottom: 6 }}>Cerita dari Pelosok</div>
         <h2 style={{ fontSize: 24, marginBottom: 20 }}>UMKM Inspiratif Desa</h2>
         <div className="card story">
-          <div>
-            <img src={storeCoverImage || STORE.spotlightImage} alt={STORE.name} style={{ width: '100%', height: 220, objectFit: 'cover', borderRadius: 12 }} />
-            {storeCoverError && <p className="mu" role="status" style={{ marginTop: 8, fontSize: 12 }}>{storeCoverError}</p>}
-          </div>
+          <img
+            src={storeCoverImage || STORE.spotlightImage}
+            alt={STORE.name}
+            style={{ width: '100%', height: 220, objectFit: 'cover', borderRadius: 12 }}
+            onError={(event) => {
+              if (event.currentTarget.dataset.fallback) return
+              event.currentTarget.dataset.fallback = '1'
+              event.currentTarget.src = STORE.spotlightImage
+            }}
+          />
           <div>
             <span className="pill y">Camilan Tradisional & Kerajinan Kriya</span>
             <div className="mu" style={{ margin: '8px 0 4px', fontSize: 12 }}>{STORE.village}</div>
