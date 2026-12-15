@@ -134,8 +134,10 @@ export default function Home() {
         <div className="eyebrow" style={{ marginBottom: 6 }}>Cerita dari Pelosok</div>
         <h2 style={{ fontSize: 24, marginBottom: 20 }}>UMKM Inspiratif Desa</h2>
         <div className="card story">
-          <img src={storeCoverImage || STORE.spotlightImage} alt={STORE.name} style={{ width: '100%', height: 220, objectFit: 'cover', borderRadius: 12 }} />
-          {storeCoverError && <p className="mu" role="status">{storeCoverError}</p>}
+          <div>
+            <img src={storeCoverImage || STORE.spotlightImage} alt={STORE.name} style={{ width: '100%', height: 220, objectFit: 'cover', borderRadius: 12 }} />
+            {storeCoverError && <p className="mu" role="status" style={{ marginTop: 8, fontSize: 12 }}>{storeCoverError}</p>}
+          </div>
           <div>
             <span className="pill y">Camilan Tradisional & Kerajinan Kriya</span>
             <div className="mu" style={{ margin: '8px 0 4px', fontSize: 12 }}>{STORE.village}</div>
